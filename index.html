@@ -1,16 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>V. Praharsha | Portfolio</title>
+    <title>Praharsha | CSE AI & ML Portfolio</title>
 
     <style>
         /* =========================
-           RESET
-        ========================= */
+           GLOBAL STYLES
+        ========================== */
 
         * {
             margin: 0;
@@ -27,49 +26,69 @@
         }
 
         /* =========================
-           NAVIGATION BAR
-        ========================= */
+           NAVIGATION
+        ========================== */
 
         header {
-            background: #111827;
-            color: white;
-            padding: 18px 8%;
-
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-
             position: sticky;
             top: 0;
             z-index: 1000;
+            background: #111827;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .navbar {
+            max-width: 1150px;
+            margin: auto;
+            padding: 18px 25px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
         .logo {
-            color: #60a5fa;
-            font-size: 24px;
+            color: white;
+            font-size: 27px;
+            font-weight: bold;
         }
 
-        nav {
+        .logo span {
+            color: #60a5fa;
+        }
+
+        .nav-links {
             display: flex;
+            list-style: none;
             gap: 25px;
         }
 
-        nav a {
+        .nav-links a {
             color: white;
             text-decoration: none;
             font-size: 15px;
+            font-weight: 500;
             transition: 0.3s;
         }
 
-        nav a:hover {
+        .nav-links a:hover {
             color: #60a5fa;
         }
 
-        /* =========================
-           HOME
-        ========================= */
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 27px;
+            cursor: pointer;
+        }
 
-        #home {
+        /* =========================
+           HERO
+        ========================== */
+
+        .hero {
             min-height: 90vh;
 
             display: flex;
@@ -77,47 +96,64 @@
             align-items: center;
 
             text-align: center;
-            padding: 40px 20px;
+
+            padding: 60px 20px;
 
             background: linear-gradient(
                 135deg,
-                #111827,
-                #1d4ed8
+                #dbeafe,
+                #f8fafc
             );
-
-            color: white;
         }
 
-        .home-content {
+        .hero-content {
             max-width: 850px;
         }
 
-        .home-content h1 {
-            font-size: 55px;
+        .welcome {
+            color: #2563eb;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: 58px;
             margin-bottom: 10px;
         }
 
-        .home-content h2 {
-            font-size: 25px;
+        .hero h1 span {
+            color: #2563eb;
+        }
+
+        .hero h2 {
+            font-size: 29px;
+            color: #374151;
             margin-bottom: 20px;
         }
 
-        .home-content p {
+        .hero p {
             font-size: 18px;
-            margin-bottom: 25px;
+            color: #555;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .hero-buttons {
+            margin-top: 30px;
         }
 
         /* =========================
            BUTTONS
-        ========================= */
+        ========================== */
 
         .btn {
             display: inline-block;
 
-            padding: 12px 25px;
-            margin: 8px;
+            padding: 13px 25px;
+            margin: 5px;
 
-            background: #60a5fa;
+            background: #2563eb;
             color: white;
 
             text-decoration: none;
@@ -130,133 +166,151 @@
         }
 
         .btn:hover {
-            background: #2563eb;
-            transform: translateY(-2px);
+            transform: translateY(-3px);
+            opacity: 0.9;
         }
 
-        .btn-outline {
-            background: transparent;
-            border: 2px solid white;
-        }
-
-        .btn-outline:hover {
-            background: white;
-            color: #111827;
+        .btn.secondary {
+            background: #111827;
         }
 
         /* =========================
-           COMMON SECTION
-        ========================= */
+           SECTIONS
+        ========================== */
 
-        section {
-            padding: 80px 10%;
+        .section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 90px 25px;
         }
 
         .section-title {
             text-align: center;
-            font-size: 35px;
-            margin-bottom: 40px;
+            font-size: 36px;
+            margin-bottom: 45px;
             color: #111827;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #2563eb;
+            margin: 12px auto 0;
+            border-radius: 5px;
         }
 
         /* =========================
            ABOUT
-        ========================= */
+        ========================== */
 
-        .about-box {
-            max-width: 900px;
-            margin: auto;
-
+        .about-card {
             background: white;
-            padding: 35px;
+
+            padding: 40px;
 
             border-radius: 15px;
 
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            box-shadow:
+                0 5px 20px rgba(0,0,0,0.08);
 
             text-align: center;
         }
 
-        .about-box p {
-            margin-bottom: 15px;
-        }
-
-        /* =========================
-           EDUCATION
-        ========================= */
-
-        .education-card {
-            max-width: 850px;
-            margin: auto;
-
-            background: white;
-            padding: 30px;
-
-            border-radius: 15px;
-
-            text-align: center;
-
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-        }
-
-        .education-card h3 {
+        .about-card h3 {
+            font-size: 27px;
+            margin-bottom: 18px;
             color: #2563eb;
-            margin-bottom: 10px;
+        }
+
+        .about-card p {
+            margin-bottom: 15px;
+            color: #555;
+            font-size: 17px;
         }
 
         /* =========================
            SKILLS
-        ========================= */
+        ========================== */
 
-        .skills-container {
-            max-width: 900px;
-            margin: auto;
+        .skills-section {
+            max-width: none;
 
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
+            background: #eef2ff;
 
-            gap: 15px;
+            padding-left: 25px;
+            padding-right: 25px;
         }
 
-        .skill {
-            background: #111827;
-            color: white;
+        .skills-container {
+            max-width: 1050px;
+            margin: auto;
 
-            padding: 12px 22px;
+            display: grid;
 
-            border-radius: 30px;
+            grid-template-columns:
+                repeat(3, 1fr);
 
-            font-weight: bold;
+            gap: 22px;
+        }
+
+        .skill-card {
+            background: white;
+
+            padding: 30px;
+
+            text-align: center;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 5px 15px rgba(0,0,0,0.07);
 
             transition: 0.3s;
         }
 
-        .skill:hover {
-            background: #2563eb;
-            transform: translateY(-3px);
+        .skill-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .skill-icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .skill-card h3 {
+            color: #2563eb;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .skill-card p {
+            color: #666;
         }
 
         /* =========================
            PROJECTS
-        ========================= */
+        ========================== */
 
         .projects-container {
             display: grid;
 
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns:
+                repeat(2, 1fr);
 
-            gap: 25px;
+            gap: 30px;
         }
 
         .project-card {
             background: white;
 
-            padding: 30px;
+            padding: 35px;
 
             border-radius: 15px;
 
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            box-shadow:
+                0 5px 20px rgba(0,0,0,0.08);
 
             transition: 0.3s;
         }
@@ -265,107 +319,356 @@
             transform: translateY(-8px);
         }
 
-        .project-card h3 {
-            color: #2563eb;
+        .project-icon {
+            font-size: 45px;
             margin-bottom: 15px;
         }
 
+        .project-card h3 {
+            font-size: 25px;
+            margin-bottom: 15px;
+            color: #111827;
+        }
+
         .project-card p {
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .tech {
+            margin: 20px 0;
+        }
+
+        .tech span {
+            display: inline-block;
+
+            background: #dbeafe;
+            color: #1d4ed8;
+
+            padding: 6px 13px;
+
+            border-radius: 20px;
+
+            margin-right: 5px;
+            margin-bottom: 5px;
+
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .project-link {
+            color: #2563eb;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+        .project-link:hover {
+            text-decoration: underline;
+        }
+
+        /* =========================
+           EDUCATION
+        ========================== */
+
+        .education-section {
+            background: #f8fafc;
+        }
+
+        .education-container {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 22px;
+        }
+
+        .education-card {
+            background: white;
+
+            padding: 30px;
+
+            border-left: 5px solid #2563eb;
+
+            border-radius: 10px;
+
+            box-shadow:
+                0 5px 15px rgba(0,0,0,0.06);
+
+            transition: 0.3s;
+        }
+
+        .education-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .education-card h3 {
+            color: #111827;
+            margin-bottom: 12px;
+            font-size: 22px;
+        }
+
+        .education-card p {
+            color: #555;
+            margin-bottom: 7px;
+        }
+
+        .marks {
+            font-size: 20px;
+            color: #2563eb !important;
+            font-weight: bold;
+        }
+
+        .percentage {
+            font-weight: bold;
+            color: #111827 !important;
+        }
+
+        /* =========================
+           ACHIEVEMENTS
+        ========================== */
+
+        .achievement-container {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 25px;
+        }
+
+        .achievement-card {
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 5px 18px rgba(0,0,0,0.08);
+
+            text-align: center;
+        }
+
+        .achievement-card h3 {
+            color: #2563eb;
             margin-bottom: 10px;
         }
 
         /* =========================
            RESUME
-        ========================= */
+        ========================== */
 
-        #resume {
-            background: #eef2ff;
+        .resume-section {
             text-align: center;
         }
 
-        .resume-box {
-            max-width: 700px;
+        .resume-card {
+            background: white;
+
+            max-width: 750px;
+
             margin: auto;
+
+            padding: 45px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,0.08);
         }
 
-        .resume-box p {
+        .resume-card .resume-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .resume-card h3 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .resume-card p {
+            color: #555;
             margin-bottom: 20px;
         }
 
         /* =========================
            CONTACT
-        ========================= */
+        ========================== */
 
-        .contact-box {
-            max-width: 700px;
-            margin: auto;
+        .contact-section {
+            text-align: center;
+        }
 
+        .contact-card {
             background: white;
 
-            padding: 30px;
+            padding: 40px;
 
             border-radius: 15px;
 
-            text-align: center;
-
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            box-shadow:
+                0 5px 20px rgba(0,0,0,0.08);
         }
 
-        .contact-box p {
-            margin: 15px;
+        .contact-card p {
+            font-size: 18px;
+            color: #555;
         }
 
-        .contact-box a {
-            color: #2563eb;
+        .contact-links {
+            margin-top: 25px;
+        }
+
+        .contact-links a {
+            display: inline-block;
+
+            margin: 7px;
+
+            padding: 11px 22px;
+
+            background: #111827;
+            color: white;
+
             text-decoration: none;
+
+            border-radius: 7px;
+
+            transition: 0.3s;
+        }
+
+        .contact-links a:hover {
+            background: #2563eb;
+            transform: translateY(-3px);
         }
 
         /* =========================
            FOOTER
-        ========================= */
+        ========================== */
 
         footer {
+            text-align: center;
+
             background: #111827;
             color: white;
 
-            text-align: center;
+            padding: 30px 20px;
+        }
 
-            padding: 25px;
+        footer p {
+            margin: 5px;
         }
 
         /* =========================
-           MOBILE
-        ========================= */
+           SCROLL TO TOP
+        ========================== */
+
+        #topButton {
+            position: fixed;
+
+            right: 20px;
+            bottom: 20px;
+
+            width: 45px;
+            height: 45px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background: #2563eb;
+            color: white;
+
+            font-size: 20px;
+
+            cursor: pointer;
+
+            display: none;
+
+            box-shadow:
+                0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        #topButton:hover {
+            background: #111827;
+        }
+
+        /* =========================
+           MOBILE RESPONSIVE
+        ========================== */
 
         @media (max-width: 768px) {
 
-            header {
+            .nav-links {
+                display: none;
+
+                position: absolute;
+
+                top: 68px;
+                left: 0;
+
+                width: 100%;
+
+                background: #111827;
+
                 flex-direction: column;
-                gap: 15px;
+
+                padding: 20px;
+
+                text-align: center;
+
+                gap: 18px;
             }
 
-            nav {
-                gap: 12px;
-                flex-wrap: wrap;
-                justify-content: center;
+            .nav-links.active {
+                display: flex;
             }
 
-            .home-content h1 {
+            .menu-btn {
+                display: block;
+            }
+
+            .hero {
+                min-height: 80vh;
+            }
+
+            .hero h1 {
                 font-size: 40px;
             }
 
-            .home-content h2 {
-                font-size: 20px;
+            .hero h2 {
+                font-size: 23px;
             }
 
-            .projects-container {
+            .hero p {
+                font-size: 16px;
+            }
+
+            .section {
+                padding: 65px 20px;
+            }
+
+            .section-title {
+                font-size: 30px;
+            }
+
+            .skills-container,
+            .projects-container,
+            .education-container,
+            .achievement-container {
                 grid-template-columns: 1fr;
             }
 
-            section {
-                padding: 60px 6%;
+            .about-card,
+            .project-card,
+            .resume-card {
+                padding: 25px;
             }
         }
+
     </style>
 </head>
 
@@ -378,19 +681,49 @@
 
     <header>
 
-        <div class="logo">
-            V. Praharsha
-        </div>
+        <nav class="navbar">
 
-        <nav>
+            <div class="logo">
+                Praharsha<span>.</span>
+            </div>
 
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#education">Education</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#resume">Resume</a>
-            <a href="#contact">Contact</a>
+            <ul class="nav-links" id="navLinks">
+
+                <li>
+                    <a href="#home">Home</a>
+                </li>
+
+                <li>
+                    <a href="#about">About</a>
+                </li>
+
+                <li>
+                    <a href="#skills">Skills</a>
+                </li>
+
+                <li>
+                    <a href="#projects">Projects</a>
+                </li>
+
+                <li>
+                    <a href="#education">Education</a>
+                </li>
+
+                <li>
+                    <a href="#resume">Resume</a>
+                </li>
+
+                <li>
+                    <a href="#contact">Contact</a>
+                </li>
+
+            </ul>
+
+            <button
+                class="menu-btn"
+                onclick="toggleMenu()">
+                ☰
+            </button>
 
         </nav>
 
@@ -401,29 +734,43 @@
          HOME
     ========================== -->
 
-    <section id="home">
+    <section id="home" class="hero">
 
-        <div class="home-content">
+        <div class="hero-content">
 
-            <h1>Hello, I'm V. Praharsha</h1>
+            <p class="welcome">
+                WELCOME TO MY PORTFOLIO
+            </p>
+
+            <h1>
+                Hi, I'm <span>Praharsha</span>
+            </h1>
 
             <h2>
-                B.Tech CSE | Artificial Intelligence & Machine Learning
+                CSE (AI & ML) Student
             </h2>
 
             <p>
-                I am a passionate Computer Science Engineering student
-                interested in Programming, Artificial Intelligence,
-                Machine Learning, Data Structures and Web Development.
+                I am a passionate Computer Science and Engineering student
+                specializing in Artificial Intelligence and Machine Learning.
+                I am interested in programming, Data Structures & Algorithms,
+                problem solving and web development.
             </p>
 
-            <a href="#projects" class="btn">
-                View My Projects
-            </a>
+            <div class="hero-buttons">
 
-            <a href="resume.pdf" target="_blank" class="btn btn-outline">
-                View Resume
-            </a>
+                <a href="#projects" class="btn">
+                    View My Projects
+                </a>
+
+                <a
+                    href="resume.pdf"
+                    target="_blank"
+                    class="btn secondary">
+                    📄 View Resume
+                </a>
+
+            </div>
 
         </div>
 
@@ -434,67 +781,33 @@
          ABOUT
     ========================== -->
 
-    <section id="about">
+    <section id="about" class="section">
 
         <h2 class="section-title">
             About Me
         </h2>
 
-        <div class="about-box">
-
-            <p>
-                I am a B.Tech student pursuing Computer Science Engineering
-                with a specialization in Artificial Intelligence and
-                Machine Learning.
-            </p>
-
-            <p>
-                I am interested in programming, problem solving,
-                Data Structures and Algorithms, Web Development and
-                Artificial Intelligence.
-            </p>
-
-            <p>
-                I enjoy learning new technologies and developing
-                practical projects that solve real-world problems.
-            </p>
-
-            <p>
-                My goal is to continuously improve my technical skills
-                and build a successful career in the technology field.
-            </p>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         EDUCATION
-    ========================== -->
-
-    <section id="education">
-
-        <h2 class="section-title">
-            Education
-        </h2>
-
-        <div class="education-card">
+        <div class="about-card">
 
             <h3>
-                B.Tech - Computer Science Engineering
+                Who I Am
             </h3>
 
             <p>
-                Specialization: Artificial Intelligence & Machine Learning
+                I am a B.Tech student pursuing Computer Science and
+                Engineering with a specialization in Artificial Intelligence
+                and Machine Learning.
             </p>
 
             <p>
-                Sai University
+                I enjoy learning programming languages, solving logical
+                problems and developing projects that improve my technical
+                skills.
             </p>
 
             <p>
-                Currently Pursuing
+                My current technical interests include C, Python,
+                Data Structures & Algorithms, HTML, CSS and JavaScript.
             </p>
 
         </div>
@@ -506,7 +819,7 @@
          SKILLS
     ========================== -->
 
-    <section id="skills">
+    <section id="skills" class="section skills-section">
 
         <h2 class="section-title">
             My Skills
@@ -514,36 +827,81 @@
 
         <div class="skills-container">
 
-            <div class="skill">
-                C Programming
+            <div class="skill-card">
+
+                <div class="skill-icon">💻</div>
+
+                <h3>C</h3>
+
+                <p>
+                    Programming & Problem Solving
+                </p>
+
             </div>
 
-            <div class="skill">
-                Python
+
+            <div class="skill-card">
+
+                <div class="skill-icon">🐍</div>
+
+                <h3>Python</h3>
+
+                <p>
+                    Programming & Applications
+                </p>
+
             </div>
 
-            <div class="skill">
-                Data Structures
+
+            <div class="skill-card">
+
+                <div class="skill-icon">🧠</div>
+
+                <h3>DSA</h3>
+
+                <p>
+                    Data Structures & Algorithms
+                </p>
+
             </div>
 
-            <div class="skill">
-                HTML
+
+            <div class="skill-card">
+
+                <div class="skill-icon">🌐</div>
+
+                <h3>HTML</h3>
+
+                <p>
+                    Web Structure
+                </p>
+
             </div>
 
-            <div class="skill">
-                CSS
+
+            <div class="skill-card">
+
+                <div class="skill-icon">🎨</div>
+
+                <h3>CSS</h3>
+
+                <p>
+                    Web Design & Styling
+                </p>
+
             </div>
 
-            <div class="skill">
-                JavaScript
-            </div>
 
-            <div class="skill">
-                Git & GitHub
-            </div>
+            <div class="skill-card">
 
-            <div class="skill">
-                AI & Machine Learning
+                <div class="skill-icon">⚡</div>
+
+                <h3>JavaScript</h3>
+
+                <p>
+                    Web Interactivity
+                </p>
+
             </div>
 
         </div>
@@ -555,7 +913,7 @@
          PROJECTS
     ========================== -->
 
-    <section id="projects">
+    <section id="projects" class="section">
 
         <h2 class="section-title">
             My Projects
@@ -564,63 +922,212 @@
         <div class="projects-container">
 
 
+            <!-- SMART PARKING -->
+
             <div class="project-card">
+
+                <div class="project-icon">
+                    🚗
+                </div>
 
                 <h3>
                     Smart Parking System
                 </h3>
 
                 <p>
-                    A smart parking management system developed
-                    using C programming and Data Structures.
+                    A smart parking management system developed using
+                    C programming and Data Structures & Algorithms.
+                    The project focuses on efficient parking-slot
+                    management and vehicle handling.
                 </p>
 
-                <p>
-                    <strong>Technologies:</strong>
-                    C, Data Structures
-                </p>
+                <div class="tech">
+
+                    <span>C</span>
+                    <span>DSA</span>
+                    <span>Problem Solving</span>
+
+                </div>
+
+                <!-- Replace # with your GitHub repository -->
+
+                <a
+                    href="https://github.com/"
+                    target="_blank"
+                    class="project-link">
+                    GitHub Project →
+                </a>
 
             </div>
 
 
+            <!-- LEAVE MANAGEMENT -->
+
             <div class="project-card">
+
+                <div class="project-icon">
+                    📋
+                </div>
 
                 <h3>
                     Leave Management System
                 </h3>
 
                 <p>
-                    A system designed to manage student leave
-                    applications and maintain leave records
-                    efficiently.
+                    A leave management system designed to manage
+                    leave applications, approvals, rejections and
+                    leave tracking in an organized way.
                 </p>
 
-                <p>
-                    <strong>Technologies:</strong>
-                    C Programming
-                </p>
+                <div class="tech">
+
+                    <span>C</span>
+                    <span>Programming</span>
+                    <span>Problem Solving</span>
+
+                </div>
+
+                <!-- Replace # with your GitHub repository -->
+
+                <a
+                    href="https://github.com/"
+                    target="_blank"
+                    class="project-link">
+                    GitHub Project →
+                </a>
 
             </div>
 
+        </div>
 
-            <div class="project-card">
+    </section>
+
+
+    <!-- =========================
+         EDUCATION
+    ========================== -->
+
+    <section id="education" class="section education-section">
+
+        <h2 class="section-title">
+            Education
+        </h2>
+
+        <div class="education-container">
+
+
+            <!-- BTECH -->
+
+            <div class="education-card">
 
                 <h3>
-                    Movie Recommendation Helper
+                    B.Tech – CSE (AI & ML)
                 </h3>
 
                 <p>
-                    A Python-based package that helps users search
-                    and recommend movies based on ratings and genres.
+                    Computer Science and Engineering
+                    with specialization in
+                    Artificial Intelligence & Machine Learning.
                 </p>
 
                 <p>
-                    <strong>Technologies:</strong>
-                    Python
+                    <strong>
+                        Currently Pursuing
+                    </strong>
                 </p>
 
             </div>
 
+
+            <!-- INTERMEDIATE -->
+
+            <div class="education-card">
+
+                <h3>
+                    Intermediate
+                </h3>
+
+                <p>
+                    Marks
+                </p>
+
+                <p class="marks">
+                    927 / 1000
+                </p>
+
+                <p class="percentage">
+                    Percentage: 92.7%
+                </p>
+
+            </div>
+
+
+            <!-- 10TH -->
+
+            <div class="education-card">
+
+                <h3>
+                    10th Class
+                </h3>
+
+                <p>
+                    Marks
+                </p>
+
+                <p class="marks">
+                    560 / 600
+                </p>
+
+                <p class="percentage">
+                    Percentage: 93.33%
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         HIGHLIGHTS
+    ========================== -->
+
+    <section class="section">
+
+        <h2 class="section-title">
+            Highlights
+        </h2>
+
+        <div class="achievement-container">
+
+
+            <div class="achievement-card">
+
+                <h3>
+                    🎯 Problem Solver
+                </h3>
+
+                <p>
+                    Interested in solving programming and
+                    algorithmic problems using logical thinking.
+                </p>
+
+            </div>
+
+
+            <div class="achievement-card">
+
+                <h3>
+                    🚀 Future Goal
+                </h3>
+
+                <p>
+                    Looking forward to developing strong skills
+                    in software development and Artificial Intelligence.
+                </p>
+
+            </div>
 
         </div>
 
@@ -631,36 +1138,41 @@
          RESUME
     ========================== -->
 
-    <section id="resume">
+    <section id="resume" class="section resume-section">
 
         <h2 class="section-title">
             My Resume
         </h2>
 
-        <div class="resume-box">
+        <div class="resume-card">
+
+            <div class="resume-icon">
+                📄
+            </div>
+
+            <h3>
+                Resume
+            </h3>
 
             <p>
-                My resume contains my education, skills, projects
-                and other relevant information.
+                View or download my resume to learn more about
+                my education, technical skills and projects.
             </p>
 
-            <!-- Resume PDF -->
+            <!-- resume.pdf must be in same folder as index.html -->
 
-            <a href="resume.pdf"
-               target="_blank"
-               class="btn">
-
+            <a
+                href="resume.pdf"
+                target="_blank"
+                class="btn">
                 📄 View Resume
-
             </a>
 
-
-            <a href="resume.pdf"
-               download
-               class="btn">
-
+            <a
+                href="resume.pdf"
+                download
+                class="btn secondary">
                 ⬇ Download Resume
-
             </a>
 
         </div>
@@ -672,43 +1184,41 @@
          CONTACT
     ========================== -->
 
-    <section id="contact">
+    <section id="contact" class="section contact-section">
 
         <h2 class="section-title">
             Contact Me
         </h2>
 
-        <div class="contact-box">
+        <div class="contact-card">
 
             <p>
-                📧
-                <strong>Email:</strong>
-                <a href="mailto:yourmail@gmail.com">
-                    yourmail@gmail.com
-                </a>
+                Interested in connecting with me?
+                Feel free to reach out.
             </p>
 
-            <p>
-                💻
-                <strong>GitHub:</strong>
-                <a href="https://github.com/yourusername"
-                   target="_blank">
+            <div class="contact-links">
 
-                    GitHub Profile
+                <!-- Replace these with your actual links -->
 
+                <a
+                    href="https://github.com/"
+                    target="_blank">
+                    GitHub
                 </a>
-            </p>
 
-            <p>
-                🔗
-                <strong>LinkedIn:</strong>
-                <a href="https://www.linkedin.com/"
-                   target="_blank">
-
-                    LinkedIn Profile
-
+                <a
+                    href="https://www.linkedin.com/"
+                    target="_blank">
+                    LinkedIn
                 </a>
-            </p>
+
+                <a
+                    href="mailto:your-email@gmail.com">
+                    Email
+                </a>
+
+            </div>
 
         </div>
 
@@ -722,10 +1232,23 @@
     <footer>
 
         <p>
-            © 2026 V. Praharsha | Personal Portfolio
+            © 2026 Praharsha. All Rights Reserved.
+        </p>
+
+        <p>
+            Built with HTML, CSS & JavaScript.
         </p>
 
     </footer>
+
+
+    <!-- SCROLL TO TOP BUTTON -->
+
+    <button
+        id="topButton"
+        onclick="scrollToTop()">
+        ↑
+    </button>
 
 
     <!-- =========================
@@ -734,28 +1257,120 @@
 
     <script>
 
-        // Welcome message in browser console
-        console.log("Welcome to Praharsha's Portfolio!");
+        // =========================
+        // MOBILE MENU
+        // =========================
 
-        // Highlight navigation link when clicked
-        const navLinks = document.querySelectorAll("nav a");
+        function toggleMenu() {
 
-        navLinks.forEach(function(link) {
+            const navLinks =
+                document.getElementById("navLinks");
 
-            link.addEventListener("click", function() {
+            navLinks.classList.toggle("active");
 
-                navLinks.forEach(function(item) {
-                    item.style.color = "white";
-                });
+        }
 
-                this.style.color = "#60a5fa";
+
+        // =========================
+        // CLOSE MOBILE MENU
+        // =========================
+
+        const navItems =
+            document.querySelectorAll(".nav-links a");
+
+        navItems.forEach(function(item) {
+
+            item.addEventListener("click", function() {
+
+                document
+                    .getElementById("navLinks")
+                    .classList.remove("active");
 
             });
+
+        });
+
+
+        // =========================
+        // SCROLL TO TOP BUTTON
+        // =========================
+
+        const topButton =
+            document.getElementById("topButton");
+
+
+        window.addEventListener("scroll", function() {
+
+            if (window.scrollY > 300) {
+
+                topButton.style.display = "block";
+
+            } else {
+
+                topButton.style.display = "none";
+
+            }
+
+        });
+
+
+        function scrollToTop() {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+
+        // =========================
+        // SECTION ANIMATION
+        // =========================
+
+        const sections =
+            document.querySelectorAll(".section");
+
+
+        const observer =
+            new IntersectionObserver(
+                function(entries) {
+
+                    entries.forEach(function(entry) {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.style.opacity = "1";
+
+                            entry.target.style.transform =
+                                "translateY(0)";
+
+                        }
+
+                    });
+
+                },
+                {
+                    threshold: 0.1
+                }
+            );
+
+
+        sections.forEach(function(section) {
+
+            section.style.opacity = "0";
+
+            section.style.transform =
+                "translateY(30px)";
+
+            section.style.transition =
+                "all 0.7s ease";
+
+            observer.observe(section);
 
         });
 
     </script>
 
 </body>
-
 </html>
