@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>V. Praharsha | Portfolio</title>
+
+    <style>
+        /* =========================
+           RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           NAVIGATION BAR
+        ========================= */
+
+        header {
+            background: #111827;
+            color: white;
+            padding: 18px 8%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: #60a5fa;
+            font-size: 24px;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+        /* =========================
+           HOME
+        ========================= */
+
+        #home {
+            min-height: 90vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            padding: 40px 20px;
+
+            background: linear-gradient(
+                135deg,
+                #111827,
+                #1d4ed8
+            );
+
+            color: white;
+        }
+
+        .home-content {
+            max-width: 850px;
+        }
+
+        .home-content h1 {
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+
+        .home-content h2 {
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
+
+        .home-content p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .btn {
+            display: inline-block;
+
+            padding: 12px 25px;
+            margin: 8px;
+
+            background: #60a5fa;
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: #111827;
+        }
+
+        /* =========================
+           COMMON SECTION
+        ========================= */
+
+        section {
+            padding: 80px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 35px;
+            margin-bottom: 40px;
+            color: #111827;
+        }
+
+        /* =========================
+           ABOUT
+        ========================= */
+
+        .about-box {
+            max-width: 900px;
+            margin: auto;
+
+            background: white;
+            padding: 35px;
+
+            border-radius: 15px;
+
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+
+            text-align: center;
+        }
+
+        .about-box p {
+            margin-bottom: 15px;
+        }
+
+        /* =========================
+           EDUCATION
+        ========================= */
+
+        .education-card {
+            max-width: 850px;
+            margin: auto;
+
+            background: white;
+            padding: 30px;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .education-card h3 {
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        /* =========================
+           SKILLS
+        ========================= */
+
+        .skills-container {
+            max-width: 900px;
+            margin: auto;
+
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+
+            gap: 15px;
+        }
+
+        .skill {
+            background: #111827;
+            color: white;
+
+            padding: 12px 22px;
+
+            border-radius: 30px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            background: #2563eb;
+            transform: translateY(-3px);
+        }
+
+        /* =========================
+           PROJECTS
+        ========================= */
+
+        .projects-container {
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+        .project-card {
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .project-card h3 {
+            color: #2563eb;
+            margin-bottom: 15px;
+        }
+
+        .project-card p {
+            margin-bottom: 10px;
+        }
+
+        /* =========================
+           RESUME
+        ========================= */
+
+        #resume {
+            background: #eef2ff;
+            text-align: center;
+        }
+
+        .resume-box {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .resume-box p {
+            margin-bottom: 20px;
+        }
+
+        /* =========================
+           CONTACT
+        ========================= */
+
+        .contact-box {
+            max-width: 700px;
+            margin: auto;
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .contact-box p {
+            margin: 15px;
+        }
+
+        .contact-box a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background: #111827;
+            color: white;
+
+            text-align: center;
+
+            padding: 25px;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 768px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .home-content h1 {
+                font-size: 40px;
+            }
+
+            .home-content h2 {
+                font-size: 20px;
+            }
+
+            .projects-container {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 60px 6%;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <!-- =========================
+         NAVIGATION
+    ========================== -->
+
+    <header>
+
+        <div class="logo">
+            V. Praharsha
+        </div>
+
+        <nav>
+
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#resume">Resume</a>
+            <a href="#contact">Contact</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================
+         HOME
+    ========================== -->
+
+    <section id="home">
+
+        <div class="home-content">
+
+            <h1>Hello, I'm V. Praharsha</h1>
+
+            <h2>
+                B.Tech CSE | Artificial Intelligence & Machine Learning
+            </h2>
+
+            <p>
+                I am a passionate Computer Science Engineering student
+                interested in Programming, Artificial Intelligence,
+                Machine Learning, Data Structures and Web Development.
+            </p>
+
+            <a href="#projects" class="btn">
+                View My Projects
+            </a>
+
+            <a href="resume.pdf" target="_blank" class="btn btn-outline">
+                View Resume
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         ABOUT
+    ========================== -->
+
+    <section id="about">
+
+        <h2 class="section-title">
+            About Me
+        </h2>
+
+        <div class="about-box">
+
+            <p>
+                I am a B.Tech student pursuing Computer Science Engineering
+                with a specialization in Artificial Intelligence and
+                Machine Learning.
+            </p>
+
+            <p>
+                I am interested in programming, problem solving,
+                Data Structures and Algorithms, Web Development and
+                Artificial Intelligence.
+            </p>
+
+            <p>
+                I enjoy learning new technologies and developing
+                practical projects that solve real-world problems.
+            </p>
+
+            <p>
+                My goal is to continuously improve my technical skills
+                and build a successful career in the technology field.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         EDUCATION
+    ========================== -->
+
+    <section id="education">
+
+        <h2 class="section-title">
+            Education
+        </h2>
+
+        <div class="education-card">
+
+            <h3>
+                B.Tech - Computer Science Engineering
+            </h3>
+
+            <p>
+                Specialization: Artificial Intelligence & Machine Learning
+            </p>
+
+            <p>
+                Sai University
+            </p>
+
+            <p>
+                Currently Pursuing
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         SKILLS
+    ========================== -->
+
+    <section id="skills">
+
+        <h2 class="section-title">
+            My Skills
+        </h2>
+
+        <div class="skills-container">
+
+            <div class="skill">
+                C Programming
+            </div>
+
+            <div class="skill">
+                Python
+            </div>
+
+            <div class="skill">
+                Data Structures
+            </div>
+
+            <div class="skill">
+                HTML
+            </div>
+
+            <div class="skill">
+                CSS
+            </div>
+
+            <div class="skill">
+                JavaScript
+            </div>
+
+            <div class="skill">
+                Git & GitHub
+            </div>
+
+            <div class="skill">
+                AI & Machine Learning
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PROJECTS
+    ========================== -->
+
+    <section id="projects">
+
+        <h2 class="section-title">
+            My Projects
+        </h2>
+
+        <div class="projects-container">
+
+
+            <div class="project-card">
+
+                <h3>
+                    Smart Parking System
+                </h3>
+
+                <p>
+                    A smart parking management system developed
+                    using C programming and Data Structures.
+                </p>
+
+                <p>
+                    <strong>Technologies:</strong>
+                    C, Data Structures
+                </p>
+
+            </div>
+
+
+            <div class="project-card">
+
+                <h3>
+                    Leave Management System
+                </h3>
+
+                <p>
+                    A system designed to manage student leave
+                    applications and maintain leave records
+                    efficiently.
+                </p>
+
+                <p>
+                    <strong>Technologies:</strong>
+                    C Programming
+                </p>
+
+            </div>
+
+
+            <div class="project-card">
+
+                <h3>
+                    Movie Recommendation Helper
+                </h3>
+
+                <p>
+                    A Python-based package that helps users search
+                    and recommend movies based on ratings and genres.
+                </p>
+
+                <p>
+                    <strong>Technologies:</strong>
+                    Python
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         RESUME
+    ========================== -->
+
+    <section id="resume">
+
+        <h2 class="section-title">
+            My Resume
+        </h2>
+
+        <div class="resume-box">
+
+            <p>
+                My resume contains my education, skills, projects
+                and other relevant information.
+            </p>
+
+            <!-- Resume PDF -->
+
+            <a href="resume.pdf"
+               target="_blank"
+               class="btn">
+
+                📄 View Resume
+
+            </a>
+
+
+            <a href="resume.pdf"
+               download
+               class="btn">
+
+                ⬇ Download Resume
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CONTACT
+    ========================== -->
+
+    <section id="contact">
+
+        <h2 class="section-title">
+            Contact Me
+        </h2>
+
+        <div class="contact-box">
+
+            <p>
+                📧
+                <strong>Email:</strong>
+                <a href="mailto:yourmail@gmail.com">
+                    yourmail@gmail.com
+                </a>
+            </p>
+
+            <p>
+                💻
+                <strong>GitHub:</strong>
+                <a href="https://github.com/yourusername"
+                   target="_blank">
+
+                    GitHub Profile
+
+                </a>
+            </p>
+
+            <p>
+                🔗
+                <strong>LinkedIn:</strong>
+                <a href="https://www.linkedin.com/"
+                   target="_blank">
+
+                    LinkedIn Profile
+
+                </a>
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <p>
+            © 2026 V. Praharsha | Personal Portfolio
+        </p>
+
+    </footer>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+        // Welcome message in browser console
+        console.log("Welcome to Praharsha's Portfolio!");
+
+        // Highlight navigation link when clicked
+        const navLinks = document.querySelectorAll("nav a");
+
+        navLinks.forEach(function(link) {
+
+            link.addEventListener("click", function() {
+
+                navLinks.forEach(function(item) {
+                    item.style.color = "white";
+                });
+
+                this.style.color = "#60a5fa";
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>
